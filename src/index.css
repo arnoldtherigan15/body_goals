@@ -21,6 +21,13 @@
   --color-map1: #1e40af;
   --color-map2: #2563eb;
   --color-map3: #60a5fa;
+  /* drawings for exercises without photos */
+  --color-fig-bg: #26262b;
+  --color-fig: #e4e4e7;
+  --color-fig-far: #a1a1aa;
+  --color-fig-frame: #71717a;
+  --color-fig-pad: #52525b;
+  --color-fig-plate: #0f0f12;
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
 }
 
@@ -50,6 +57,12 @@
   --color-map1: #93c5fd;
   --color-map2: #3b82f6;
   --color-map3: #1e40af;
+  --color-fig-bg: #ffffff;
+  --color-fig: #b4b4bf;
+  --color-fig-far: #d4d4dc;
+  --color-fig-frame: #6b6b76;
+  --color-fig-pad: #8f8f9b;
+  --color-fig-plate: #27272a;
 }
 
 html, body {

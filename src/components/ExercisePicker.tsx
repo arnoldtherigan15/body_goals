@@ -1,10 +1,11 @@
-import { Check, Plus, Search, X } from 'lucide-react'
+import { Check, PersonStanding, Plus, Search, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { EQUIPMENT, MUSCLES, cap, useAllExercises } from '../lib/exercises'
+import { DB_TO_MAP, EQUIPMENT, MAP_TO_DB, MUSCLE_LABEL, cap, useAllExercises } from '../lib/exercises'
 import { machineOf, useGym } from '../lib/gym'
 import type { Exercise } from '../types'
 import { ExerciseAnimation, ExercisePhoto } from './ExerciseImage'
 import { PhotoButton } from '../lib/photos'
+import BodyMap from './BodyMap'
 import GymToggle from './GymToggle'
 import { Sheet } from './ui'
 
@@ -18,7 +19,8 @@ interface Props {
 export default function ExercisePicker({ open, onClose, onPick, single }: Props) {
   const all = useAllExercises()
   const [q, setQ] = useState('')
-  const [muscle, setMuscle] = useState('')
+  const [muscle, setMuscle] = useState('') // body map part, e.g. 'upper-back'
+  const [mapOpen, setMapOpen] = useState(true)
   const [equip, setEquip] = useState('')
   const [sel, setSel] = useState<string[]>([])
   const [showAll, setShowAll] = useState(false)
@@ -32,7 +34,7 @@ export default function ExercisePicker({ open, onClose, onPick, single }: Props)
     return all.filter(
       (e) =>
         (showAll || q || !['stretching', 'cardio', 'plyometrics', 'strongman', 'olympic weightlifting'].includes(e.category)) &&
-        (!muscle || e.primary.includes(muscle)) &&
+        (!muscle || e.primary.some((m) => MAP_TO_DB[muscle].includes(m))) &&
         (!equip || e.equipment === equip) &&
         words.every((w) => e.name.toLowerCase().includes(w)),
     )
@@ -41,13 +43,14 @@ export default function ExercisePicker({ open, onClose, onPick, single }: Props)
   const hidden = matches.filter(missing).length
   const list = showMissing ? matches : matches.filter((e) => !missing(e))
   const machine = machineOf(preview ?? undefined)
+  const highlight = muscle ? Object.fromEntries(MAP_TO_DB[muscle].flatMap((m) => DB_TO_MAP[m] ?? []).map((k) => [k, 1])) : {}
 
   if (!open) return null
   const toggle = (id: string) => {
     if (single) { onPick([id]); reset(); return }
     setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
   }
-  const reset = () => { setSel([]); setQ(''); setPreview(null) }
+  const reset = () => { setSel([]); setQ(''); setPreview(null); setMuscle(''); setMapOpen(true) }
 
   return (
     <div className="fixed inset-0 z-50 bg-bg flex flex-col">
@@ -67,13 +70,30 @@ export default function ExercisePicker({ open, onClose, onPick, single }: Props)
             <option value="">All Equipment</option>
             {EQUIPMENT.map((x) => <option key={x} value={x}>{cap(x)}</option>)}
           </select>
-          <select className="field py-2 text-sm" value={muscle} onChange={(e) => setMuscle(e.target.value)}>
-            <option value="">All Muscles</option>
-            {MUSCLES.map((x) => <option key={x} value={x}>{cap(x)}</option>)}
-          </select>
+          <button className="field py-2 flex items-center justify-between gap-2 text-left" aria-expanded={mapOpen} onClick={() => setMapOpen((x) => !x)}>
+            <span className="truncate">{muscle ? MUSCLE_LABEL[muscle] : 'Pilih otot'}</span>
+            <PersonStanding size={18} className="shrink-0 text-accent2" />
+          </button>
         </div>
       </div>
       <div className="flex-1 overflow-y-auto px-4 pb-32">
+        {mapOpen && !q && (
+          <div className="card p-4 mb-2">
+            <div className="font-semibold text-center mb-3">Mau latih otot apa? Tap di gambar 👇</div>
+            <BodyMap
+              bothSides
+              height={270}
+              highlight={highlight}
+              onSelect={(m) => { if (m in MAP_TO_DB) { setMuscle(m); setMapOpen(false) } }}
+            />
+            <div className="grid grid-cols-2 text-center text-xs text-muted mt-2"><span>Depan</span><span>Belakang</span></div>
+          </div>
+        )}
+        {muscle && (
+          <button className="chip chip-on inline-flex items-center gap-1.5 mb-1" onClick={() => { setMuscle(''); setMapOpen(true) }}>
+            {MUSCLE_LABEL[muscle]} <X size={14} />
+          </button>
+        )}
         <div className="text-xs text-muted py-2 flex justify-between">
           <span>{list.length} exercises</span>
           <button className="text-accent2" onClick={() => setShowAll((s) => !s)}>{showAll ? 'Strength only' : 'Show stretching & cardio'}</button>

@@ -1,9 +1,11 @@
 import { Dumbbell, Pause, Play } from 'lucide-react'
 import { useState } from 'react'
+import { FIGURES } from '../lib/figure'
 import { imgUrl } from '../lib/exercises'
 import { machineOf } from '../lib/gym'
 import { usePhoto } from '../lib/photos'
 import type { Exercise } from '../types'
+import Figure from './Figure'
 
 /** The user's photo of this exercise, or of its machine when we have no picture at all */
 function useOwnPhoto(ex?: Exercise) {
@@ -21,7 +23,7 @@ export function ExerciseThumb({ ex, size = 48 }: { ex?: Exercise; size?: number 
     <div className="rounded-full bg-white overflow-hidden shrink-0 flex items-center justify-center" style={{ width: size, height: size }}>
       {src && !err ? (
         <img src={src} alt="" loading="lazy" className="w-full h-full object-cover" onError={() => setErr(true)} />
-      ) : (
+      ) : ex && ex.id in FIGURES ? <Figure id={ex.id} cover /> : (
         <Dumbbell size={size * 0.45} className="text-zinc-500" />
       )}
     </div>
@@ -38,7 +40,7 @@ export function ExercisePhoto({ ex, photoId }: { ex?: Exercise; photoId?: string
     <div className="w-full aspect-[3/2] bg-card2 flex items-center justify-center overflow-hidden">
       {src && !err
         ? <img src={src} alt="" loading="lazy" className="w-full h-full object-cover" onError={() => setErr(true)} />
-        : <Dumbbell size={32} className="text-muted" />}
+        : ex && ex.id in FIGURES ? <Figure id={ex.id} cover /> : <Dumbbell size={32} className="text-muted" />}
     </div>
   )
 }
@@ -54,6 +56,15 @@ export function ExerciseAnimation({ ex, className = '' }: { ex: Exercise; classN
   const [start, end] = own ? [own] : ex.images.map(imgUrl)
   const ready = loaded.includes(start) && loaded.includes(end)
   const onLoad = (p: string) => setLoaded((l) => (l.includes(p) ? l : [...l, p]))
+  if (!start && ex.id in FIGURES)
+    return (
+      <button aria-label={playing ? 'Pause' : 'Play'} className={`relative w-full aspect-[3/2] overflow-hidden block ${className}`} onClick={() => setPlaying((p) => !p)}>
+        <Figure id={ex.id} playing={playing} />
+        <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-zinc-500/70 text-white flex items-center justify-center">
+          {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+        </span>
+      </button>
+    )
   if (!start)
     return (
       <div className={`bg-card2 flex items-center justify-center aspect-[3/2] ${className}`}>
