@@ -48,7 +48,7 @@ export default function WorkoutDetail() {
           <Stat label="Volume" value={fmtKg(workoutVolume(w))} />
           <Stat label="Sets" value={workoutSets(w)} />
         </div>
-        <div className="card p-3 mt-4"><BodyMap highlight={highlight} colors={['#1e40af', '#2563eb', '#60a5fa']} bothSides height={200} /></div>
+        <div className="card p-3 mt-4"><BodyMap highlight={highlight} colors={['var(--color-map1)', 'var(--color-map2)', 'var(--color-map3)']} bothSides height={200} /></div>
 
         {w.exercises.map((b, i) => {
           const ex = getEx(b.exerciseId)

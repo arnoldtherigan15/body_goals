@@ -10,6 +10,7 @@ Personal gym workout tracker — installable PWA, works offline, no account. All
 - **Exercise library** – ~900 exercises with start/end images (animated), instructions, history, charts (heaviest, 1RM, best set volume) and personal records
 - **Your own videos** – paste a YouTube or direct video link per exercise (How to tab); streamed from the source, never copied
 - **Beginner programs** – Full Body A/B (recommended), Upper/Lower, PPL, plus your old split
+- **Dark / light mode** – toggle in Profile
 - **2027 goal tracker**, weekly streak, body-weight log, JSON backup export/import
 
 ## Dev

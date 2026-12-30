@@ -133,7 +133,7 @@ export default function Home() {
           <div className="text-xs text-muted mb-3">
             {missing.length ? <>Belum dilatih: <span className="text-warn">{missing.join(', ')}</span></> : 'Semua grup otot sudah kena minggu ini 🔥'}
           </div>
-          <BodyMap highlight={highlight} colors={['#1e40af', '#2563eb', '#60a5fa']} bothSides height={220} />
+          <BodyMap highlight={highlight} colors={['var(--color-map1)', 'var(--color-map2)', 'var(--color-map3)']} bothSides height={220} />
         </div>
 
         <div>
@@ -159,7 +159,7 @@ export default function Home() {
                 </div>
                 <div className="mt-3 space-y-1">
                   {w.exercises.slice(0, 4).map((b, i) => (
-                    <div key={i} className="text-sm text-zinc-300 truncate">{b.sets.length} × {getEx(b.exerciseId)?.name ?? b.exerciseId}</div>
+                    <div key={i} className="text-sm text-soft truncate">{b.sets.length} × {getEx(b.exerciseId)?.name ?? b.exerciseId}</div>
                   ))}
                   {w.exercises.length > 4 && <div className="text-sm text-muted">+{w.exercises.length - 4} more</div>}
                 </div>

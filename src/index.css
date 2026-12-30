@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-@theme {
+@theme static {
   --color-bg: #000000;
   --color-card: #1a1a1d;
   --color-card2: #26262b;
@@ -12,6 +12,15 @@
   --color-warn: #f59e0b;
   --color-bad: #ef4444;
   --color-gold: #facc15;
+  --color-ink: #ffffff;
+  --color-soft: #d4d4d8;
+  --color-pill: rgb(0 0 0 / 0.6);
+  --color-edge: rgb(255 255 255 / 0.1);
+  /* body map: untrained, then increasing intensity */
+  --color-map0: #3f3f46;
+  --color-map1: #1e40af;
+  --color-map2: #2563eb;
+  --color-map3: #60a5fa;
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
 }
 
@@ -20,9 +29,42 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f2f2f7;
+  --color-card: #ffffff;
+  --color-card2: #e4e4ea;
+  --color-line: #d6d6dd;
+  --color-muted: #5f5f68;
+  --color-accent: #2563eb;
+  --color-accent2: #1d4ed8;
+  --color-good: #15803d;
+  --color-warn: #b45309;
+  --color-bad: #dc2626;
+  --color-gold: #a16207;
+  --color-ink: #111114;
+  --color-soft: #3f3f46;
+  --color-pill: #ffffff;
+  --color-edge: rgb(0 0 0 / 0.08);
+  --color-map0: #c9c9d1;
+  --color-map1: #93c5fd;
+  --color-map2: #3b82f6;
+  --color-map3: #1e40af;
+}
+
+/* The installed iOS app always draws white status bar text, so keep a dark strip behind it */
+:root[data-theme='light'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: #000;
+  z-index: 60;
+}
+
 html, body {
   background: var(--color-bg);
-  color: #fff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
@@ -41,8 +83,9 @@ input[type='number'] { -moz-appearance: textfield; }
 .no-scrollbar { scrollbar-width: none; }
 
 .btn-primary { @apply bg-accent text-white font-semibold rounded-xl py-3 px-4 active:opacity-80 disabled:opacity-40; }
-.btn-secondary { @apply bg-card2 text-white font-semibold rounded-xl py-3 px-4 active:opacity-80; }
+.btn-secondary { @apply bg-card2 text-ink font-semibold rounded-xl py-3 px-4 active:opacity-80; }
 .chip { @apply px-4 py-1.5 rounded-full bg-card2 text-sm font-medium whitespace-nowrap; }
+.bg-accent { color: #fff; }
 .chip-on { @apply bg-accent text-white; }
 .card { @apply bg-card rounded-2xl; }
 .icon-btn { @apply w-10 h-10 rounded-full bg-card2/80 flex items-center justify-center active:opacity-70; }

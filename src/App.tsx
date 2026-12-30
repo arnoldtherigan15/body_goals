@@ -53,14 +53,14 @@ function BottomNav() {
   return (
     <nav className="fixed bottom-0 inset-x-0 z-40 pointer-events-none">
       <div className="max-w-lg mx-auto px-5 pb-[max(env(safe-area-inset-bottom),12px)]">
-        <div className="pointer-events-auto flex justify-between bg-card2/85 backdrop-blur-xl border border-white/10 rounded-full p-1.5 shadow-2xl">
+        <div className="pointer-events-auto flex justify-between bg-card2/85 backdrop-blur-xl border border-edge rounded-full p-1.5 shadow-2xl">
           {items.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `flex-1 flex flex-col items-center gap-0.5 py-2 rounded-full text-[11px] font-medium transition-colors ${isActive ? 'bg-black/60 text-accent2' : 'text-white'}`
+                `flex-1 flex flex-col items-center gap-0.5 py-2 rounded-full text-[11px] font-medium transition-colors ${isActive ? 'bg-pill text-accent2' : 'text-ink'}`
               }
             >
               <Icon size={22} />

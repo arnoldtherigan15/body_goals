@@ -15,9 +15,9 @@ export default function Explore() {
         <div className="card p-4 mb-5 border border-accent/30">
           <div className="font-semibold flex items-center gap-2"><Sparkles size={18} className="text-gold" /> Rekomendasi buat pemula</div>
           <ul className="text-sm text-muted mt-2 space-y-1.5 list-disc pl-4">
-            <li>Mulai dengan <b className="text-white">Full Body A/B 3x seminggu</b> selama 8–12 minggu.</li>
+            <li>Mulai dengan <b className="text-ink">Full Body A/B 3x seminggu</b> selama 8–12 minggu.</li>
             <li>Pilih beban yang masih bisa 2–3 reps lagi di akhir set (RIR 2–3).</li>
-            <li><b className="text-white">Progressive overload</b>: kalau semua set tembus target reps → naikkan beban 2.5 kg. App akan kasih saran otomatis tiap set.</li>
+            <li><b className="text-ink">Progressive overload</b>: kalau semua set tembus target reps → naikkan beban 2.5 kg. App akan kasih saran otomatis tiap set.</li>
             <li>Konsisten &gt; intens. Target realistis: 3x/minggu × 52 minggu = 156 sesi menuju 2027 💪</li>
             <li>Protein ±1.6–2 g/kg berat badan, tidur 7–9 jam.</li>
           </ul>
@@ -30,7 +30,7 @@ export default function Explore() {
                 {p.recommended && <span className="text-xs bg-accent px-2 py-0.5 rounded-full font-semibold">Recommended</span>}
               </div>
               <div className="text-sm text-muted mt-0.5">{p.level} · {p.daysPerWeek} · {p.goal}</div>
-              <div className="text-sm mt-2 text-zinc-300">{p.description}</div>
+              <div className="text-sm mt-2 text-soft">{p.description}</div>
               <div className="text-xs text-muted mt-2">{p.routines.length} routines: {p.routines.map((r) => r.name).join(', ')}</div>
             </Link>
           ))}

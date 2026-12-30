@@ -105,10 +105,10 @@ export default function ExerciseDetail() {
 
             <h2 className="text-xl font-bold mt-7 mb-3">Muscles worked</h2>
             <div className="card p-4">
-              <BodyMap highlight={highlight} colors={['#1e3a8a', '#3b82f6']} bothSides height={240} />
+              <BodyMap highlight={highlight} colors={['var(--color-map1)', 'var(--color-map3)']} bothSides height={240} />
               <div className="flex justify-center gap-4 text-xs text-muted mt-2">
-                <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#3b82f6]" /> Primary</span>
-                <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#1e3a8a]" /> Secondary</span>
+                <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-map3" /> Primary</span>
+                <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-map1" /> Secondary</span>
               </div>
             </div>
           </div>

@@ -26,7 +26,7 @@ export function RangeSelect({ value, onChange }: { value: Range; onChange: (r: R
   )
 }
 
-const tick = { fill: '#8e8e96', fontSize: 11 }
+const tick = { fill: 'var(--color-muted)', fontSize: 11 }
 
 export function TrendChart({ data, unit = '', type = 'line', height = 200 }: { data: { date: number; value: number }[]; unit?: string; type?: 'line' | 'bar'; height?: number }) {
   if (!data.length)
@@ -42,11 +42,11 @@ export function TrendChart({ data, unit = '', type = 'line', height = 200 }: { d
   }
   const axes = (
     <>
-      <CartesianGrid stroke="#2e2e33" vertical={false} />
+      <CartesianGrid stroke="var(--color-line)" vertical={false} />
       <XAxis dataKey="date" tick={tick} tickFormatter={(d) => fmtDate(d, { day: 'numeric', month: 'short' })} axisLine={false} tickLine={false} minTickGap={24} />
       <YAxis tick={tick} axisLine={false} tickLine={false} width={48} tickFormatter={(v) => fmtNum(v)} />
       <Tooltip
-        contentStyle={{ background: '#26262b', border: 'none', borderRadius: 12, color: '#fff' }}
+        contentStyle={{ background: 'var(--color-card2)', border: 'none', borderRadius: 12, color: 'var(--color-ink)' }}
         labelFormatter={(d) => fmtDate(Number(d))}
         formatter={(v) => [`${fmtNum(Number(v))} ${unit}`, '']}
         separator=""
@@ -57,9 +57,9 @@ export function TrendChart({ data, unit = '', type = 'line', height = 200 }: { d
     <div className="card pt-2 pr-1" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         {type === 'bar' ? (
-          <BarChart {...common}>{axes}<Bar dataKey="value" fill="#3b82f6" radius={[6, 6, 0, 0]} maxBarSize={28} /></BarChart>
+          <BarChart {...common}>{axes}<Bar dataKey="value" fill="var(--color-accent)" radius={[6, 6, 0, 0]} maxBarSize={28} /></BarChart>
         ) : (
-          <LineChart {...common}>{axes}<Line dataKey="value" stroke="#3b82f6" strokeWidth={2.5} dot={{ r: 3, fill: '#3b82f6' }} type="monotone" /></LineChart>
+          <LineChart {...common}>{axes}<Line dataKey="value" stroke="var(--color-accent)" strokeWidth={2.5} dot={{ r: 3, fill: 'var(--color-accent)' }} type="monotone" /></LineChart>
         )}
       </ResponsiveContainer>
     </div>

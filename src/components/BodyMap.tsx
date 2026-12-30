@@ -11,7 +11,7 @@ interface Props {
   bothSides?: boolean
 }
 
-export default function BodyMap({ highlight = {}, colors = ['#3b82f6'], onSelect, height = 360, bothSides }: Props) {
+export default function BodyMap({ highlight = {}, colors = ['var(--color-accent)'], onSelect, height = 360, bothSides }: Props) {
   const [side, setSide] = useState<'anterior' | 'posterior'>('anterior')
   // react-body-highlighter colors by frequency = number of entries containing the muscle
   const data: IExerciseData[] = []
@@ -22,7 +22,7 @@ export default function BodyMap({ highlight = {}, colors = ['#3b82f6'], onSelect
     <Model
       type={type}
       data={data}
-      bodyColor="#3f3f46"
+      bodyColor="var(--color-map0)"
       highlightedColors={colors}
       onClick={(s: { muscle: string }) => onSelect?.(s.muscle)}
       style={{ height: h, width: 'auto' }}
@@ -43,7 +43,7 @@ export default function BodyMap({ highlight = {}, colors = ['#3b82f6'], onSelect
         className="absolute bottom-0 right-0 flex flex-col items-center gap-1 text-xs text-muted active:opacity-60"
         onClick={() => setSide((s) => (s === 'anterior' ? 'posterior' : 'anterior'))}
       >
-        <span className="w-11 h-11 rounded-full bg-card2 flex items-center justify-center text-white"><RotateCcw size={18} /></span>
+        <span className="w-11 h-11 rounded-full bg-card2 flex items-center justify-center text-ink"><RotateCcw size={18} /></span>
         {side === 'anterior' ? 'Back' : 'Front'}
       </button>
       <div className="absolute top-0 left-0 text-xs text-muted">{side === 'anterior' ? 'FRONT' : 'BACK'}</div>

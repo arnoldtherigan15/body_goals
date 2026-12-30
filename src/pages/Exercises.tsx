@@ -67,7 +67,7 @@ export default function Exercises() {
             <div className="text-center mt-3 text-muted text-sm">
               {selected ? (
                 <span className="inline-flex items-center gap-2">
-                  <span className="text-white font-semibold text-lg">{MUSCLE_LABEL[selected] ?? selected}</span>
+                  <span className="text-ink font-semibold text-lg">{MUSCLE_LABEL[selected] ?? selected}</span>
                   <button onClick={() => setSelected(null)} className="text-muted"><X size={16} /></button>
                 </span>
               ) : (

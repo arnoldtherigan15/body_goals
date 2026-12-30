@@ -96,7 +96,7 @@ export default function ActiveWorkoutPage() {
         />
         {active.exercises.length === 0 && (
           <div className="text-center text-muted py-14">
-            <div className="text-lg font-semibold text-white mb-1">Get started</div>
+            <div className="text-lg font-semibold text-ink mb-1">Get started</div>
             Add an exercise to start your workout
           </div>
         )}
@@ -137,7 +137,7 @@ export default function ActiveWorkoutPage() {
 
       {restLeft > 0 && (
         <div className="fixed bottom-0 inset-x-0 z-40 pb-safe">
-          <div className="max-w-lg mx-auto m-3 card bg-card2 p-3 shadow-2xl border border-white/10">
+          <div className="max-w-lg mx-auto m-3 card bg-card2 p-3 shadow-2xl border border-edge">
             <div className="h-1.5 bg-line rounded-full overflow-hidden mb-3">
               <div className="h-full bg-accent transition-all duration-1000 ease-linear" style={{ width: `${(restLeft / (active.restTotal || 1)) * 100}%` }} />
             </div>

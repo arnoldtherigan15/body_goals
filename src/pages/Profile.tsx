@@ -1,10 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Download, Trash2, Upload } from 'lucide-react'
+import { Download, Moon, Sun, Trash2, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TrendChart } from '../components/Charts'
 import { Page, Stat } from '../components/ui'
 import { db, exportAll, getSetting, importAll, setSetting } from '../lib/db'
+import { useTheme } from '../lib/theme'
 import { fmtDate, fmtDuration, fmtKg, fmtNum, workoutVolume } from '../lib/stats'
 
 export default function Profile() {
@@ -12,6 +13,7 @@ export default function Profile() {
   const weights = useLiveQuery(() => db.bodyweights.orderBy('date').toArray(), []) ?? []
   const weeklyTarget = useLiveQuery(() => getSetting('weeklyTarget', 3), []) ?? 3
   const name = useLiveQuery(() => getSetting('name', ''), []) ?? ''
+  const [theme, setTheme] = useTheme()
   const [bw, setBw] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
 
@@ -83,6 +85,21 @@ export default function Profile() {
               ))}
             </div>
           )}
+        </div>
+
+        <div className="card p-4 flex items-center justify-between">
+          <div className="flex items-center gap-3 font-semibold">
+            {theme === 'dark' ? <Moon size={20} /> : <Sun size={20} />} Dark mode
+          </div>
+          <button
+            role="switch"
+            aria-checked={theme === 'dark'}
+            aria-label="Dark mode"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            className={`w-14 h-8 rounded-full p-1 transition-colors ${theme === 'dark' ? 'bg-accent' : 'bg-muted'}`}
+          >
+            <span className={`block w-6 h-6 rounded-full bg-white shadow transition-transform ${theme === 'dark' ? 'translate-x-6' : ''}`} />
+          </button>
         </div>
 
         <div className="card p-4">
