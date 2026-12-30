@@ -67,7 +67,9 @@ input[type='number']::-webkit-inner-spin-button,
 input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 input[type='number'] { -moz-appearance: textfield; }
 
-.pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
+/* iOS blurs about 37px of the page below the status bar in installed apps, so start below that.
+   min() keeps the extra gap out of browsers without a top inset. */
+.pt-safe { padding-top: max(12px, min(env(safe-area-inset-top) * 100, env(safe-area-inset-top) + 32px)); }
 .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
