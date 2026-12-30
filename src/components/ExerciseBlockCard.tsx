@@ -119,7 +119,7 @@ function SwipeDelete({ children, onDelete }: { children: React.ReactNode; onDele
   const [start, setStart] = useState<{ x: number; y: number } | null>(null)
   return (
     <div className="relative overflow-hidden rounded-lg">
-      <button className="absolute inset-y-0 right-0 w-20 bg-bad text-white text-sm font-semibold" onClick={() => { setDx(0); onDelete() }}>Delete</button>
+      <button className={`absolute inset-y-0 right-0 w-20 bg-bad text-white text-sm font-semibold ${dx === 0 && !start ? 'invisible' : ''}`} onClick={() => { setDx(0); onDelete() }}>Delete</button>
       <div
         className="relative bg-bg transition-transform"
         style={{ transform: `translateX(${dx}px)`, transitionDuration: start ? '0ms' : '200ms' }}

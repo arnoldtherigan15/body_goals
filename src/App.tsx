@@ -1,6 +1,6 @@
 import { Dumbbell, Home as HomeIcon, PersonStanding, User } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { NavLink, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { useActive } from './lib/active'
 import { fmtClock } from './lib/stats'
 import ActiveWorkoutPage from './pages/ActiveWorkout'
@@ -18,7 +18,7 @@ import WorkoutTab from './pages/WorkoutTab'
 
 export default function App() {
   const loc = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
+  useScrollMemory()
   const hideNav = loc.pathname.startsWith('/active') || loc.pathname.includes('/edit') || loc.pathname === '/routine-new' || loc.pathname === '/exercise-new'
 
   return (
@@ -43,6 +43,35 @@ export default function App() {
       {!hideNav && <BottomNav />}
     </div>
   )
+}
+
+const scrollPos = new Map<string, number>()
+history.scrollRestoration = 'manual'
+
+/** New pages open at the top; going back returns to where you were. */
+function useScrollMemory() {
+  const { key } = useLocation()
+  const type = useNavigationType()
+  useLayoutEffect(() => {
+    const y = type === 'POP' ? scrollPos.get(key) ?? 0 : 0
+    let frame = 0
+    let tries = 0
+    const restore = () => {
+      window.scrollTo(0, y)
+      // content comes from IndexedDB, so the page may still be too short
+      if (Math.abs(window.scrollY - y) > 1 && ++tries < 30) frame = requestAnimationFrame(restore)
+    }
+    restore()
+    const stop = () => cancelAnimationFrame(frame)
+    const onScroll = () => scrollPos.set(key, window.scrollY)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('touchstart', stop, { passive: true })
+    return () => {
+      stop()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('touchstart', stop)
+    }
+  }, [key, type])
 }
 
 function BottomNav() {
