@@ -52,16 +52,6 @@
   --color-map3: #1e40af;
 }
 
-/* The installed iOS app always draws white status bar text, so keep a dark strip behind it */
-:root[data-theme='light'] body::before {
-  content: '';
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top);
-  background: #000;
-  z-index: 60;
-}
-
 html, body {
   background: var(--color-bg);
   color: var(--color-ink);
