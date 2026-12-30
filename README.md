@@ -8,8 +8,9 @@ Personal gym workout tracker — installable PWA, works offline, no account. All
 - **Live workout logging** – sets × kg × reps, previous values, warmup/drop/failure sets, rest timer with beep, PR detection
 - **Progressive-overload hints** – suggests when to add weight based on your last session
 - **Body map** – tap a muscle to see exercises that train it; weekly muscle heat-map on Home
-- **My gym** – photo catalogue of 32 machines; mark what your gym has and the rest is hidden when picking exercises
+- **My gym** – photo catalogue of 42 machines; mark what your gym has and the rest is hidden when picking exercises
 - **Exercise library** – ~900 exercises with start/end images (animated), instructions, history, charts (heaviest, 1RM, best set volume) and personal records
+- **Your own photos** – snap the machine at your gym; stored on the phone and in backups
 - **Your own videos** – paste a YouTube or direct video link per exercise (How to tab); streamed from the source, never copied
 - **Beginner programs** – Full Body A/B (recommended), Upper/Lower, PPL, plus your old split
 - **Dark / light mode** – toggle in Profile

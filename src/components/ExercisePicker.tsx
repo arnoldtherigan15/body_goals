@@ -4,6 +4,7 @@ import { EQUIPMENT, MUSCLES, cap, useAllExercises } from '../lib/exercises'
 import { machineOf, useGym } from '../lib/gym'
 import type { Exercise } from '../types'
 import { ExerciseAnimation, ExercisePhoto } from './ExerciseImage'
+import { PhotoButton } from '../lib/photos'
 import GymToggle from './GymToggle'
 import { Sheet } from './ui'
 
@@ -120,6 +121,7 @@ export default function ExercisePicker({ open, onClose, onPick, single }: Props)
           <>
             <ExerciseAnimation key={preview.id} ex={preview} className="rounded-xl" />
             <div className="text-sm text-muted mt-3">{cap(preview.primary.join(', '))} · {cap(preview.equipment)} · {cap(preview.level)}</div>
+            <PhotoButton id={preview.id} className="mt-3" />
             {machine && (
               <div className="mt-4">
                 <div className="font-semibold">Mesin: {machine.name}</div>

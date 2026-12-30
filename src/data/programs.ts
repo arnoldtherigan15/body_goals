@@ -217,8 +217,8 @@ export const PROGRAMS: Program[] = [
         days: [4],
         exercises: ex([
           ['Seated_Cable_Rows', 3, 10, 90],
-          ['Chin-Up', 3, 8, 120],
-          ['Band_Assisted_Pull-Up', 3, 8, 120],
+          ['x_assisted_chin_up', 3, 8, 120],
+          ['x_assisted_pull_up', 3, 8, 120],
           ['Wide-Grip_Lat_Pulldown', 3, 10, 90],
           ['Dumbbell_Bicep_Curl', 3, 10, 60],
         ]),

@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import ExerciseBlockCard from '../components/ExerciseBlockCard'
 import ExercisePicker from '../components/ExercisePicker'
 import { Sheet, Stat } from '../components/ui'
+import { isAssisted } from '../data/extras'
 import { restDoneAlert, useActive } from '../lib/active'
 import { db } from '../lib/db'
 import { useExerciseMap } from '../lib/exercises'
@@ -112,7 +113,7 @@ export default function ActiveWorkoutPage() {
                 live
                 block={b}
                 previous={last?.sets}
-                hint={recommendNext(last, Math.max(target, 8))}
+                hint={recommendNext(last, Math.max(target, 8), 2.5, isAssisted(b.exerciseId))}
                 onChange={(nb) => setBlocks((bs) => bs.map((x, j) => (j === i ? nb : x)))}
                 onRemove={() => setBlocks((bs) => bs.filter((_, j) => j !== i))}
                 onMove={(d) => setBlocks((bs) => { const a = [...bs]; const t = i + d; if (t < 0 || t >= a.length) return a; [a[i], a[t]] = [a[t], a[i]]; return a })}
@@ -175,6 +176,12 @@ function FinishSheet({ open, onClose, workouts }: { open: boolean; onClose: () =
   for (const b of doneExercises) {
     const hist = exerciseHistory(workouts, b.exerciseId)
     if (!hist.length) continue
+    if (isAssisted(b.exerciseId)) {
+      const work = b.sets.filter((s) => s.type !== 'warmup')
+      const help = Math.min(...work.map((s) => s.kg ?? 0))
+      if (work.length && help < Math.min(...hist.map((h) => h.heaviest))) prs.push(`${getEx(b.exerciseId)?.name}: bantuan tinggal ${help} kg`)
+      continue
+    }
     const prevHeaviest = Math.max(...hist.map((h) => h.heaviest))
     const prev1rm = Math.max(...hist.map((h) => h.best1rm))
     const heaviest = Math.max(...b.sets.map((s) => s.kg ?? 0))

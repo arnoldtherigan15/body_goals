@@ -66,6 +66,12 @@ export interface BodyWeight {
   kg: number
 }
 
+export interface Photo {
+  id: string
+  /** JPEG data URL */
+  data: string
+}
+
 export interface Setting {
   key: string
   value: unknown

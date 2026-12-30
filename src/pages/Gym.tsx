@@ -6,6 +6,7 @@ import GymToggle from '../components/GymToggle'
 import { Header, Page, Segmented } from '../components/ui'
 import { MACHINES } from '../data/machines'
 import { cap } from '../lib/exercises'
+import { PhotoButton } from '../lib/photos'
 import { machineExercises, useGym } from '../lib/gym'
 
 const CATALOG = MACHINES.map((m) => ({ ...m, list: machineExercises(m) }))
@@ -39,11 +40,12 @@ export default function Gym() {
           {shown.length === 0 && <div className="card p-8 text-center text-muted">Kosong</div>}
           {shown.map((m) => (
             <div key={m.id} className="card overflow-hidden">
-              <ExercisePhoto ex={m.list.find((e) => e.images.length)} />
+              <ExercisePhoto photoId={`machine:${m.id}`} ex={m.list.find((e) => e.images.length) ?? m.list[0]} />
               <div className="p-4">
                 <div className="text-lg font-semibold">{m.name}</div>
                 <div className="text-sm text-muted mt-0.5 mb-3">{m.look}</div>
                 <GymToggle machine={m} />
+                <PhotoButton id={`machine:${m.id}`} className="mt-2" />
                 <button className="w-full flex items-center justify-center gap-1 text-sm text-accent2 pt-3" aria-expanded={openId === m.id} onClick={() => setOpenId(openId === m.id ? '' : m.id)}>
                   {m.list.length} gerakan pakai mesin ini <ChevronDown size={16} className={openId === m.id ? 'rotate-180' : ''} />
                 </button>

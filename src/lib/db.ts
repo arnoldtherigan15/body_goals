@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { PROGRAMS } from '../data/programs'
-import type { ActiveWorkout, BodyWeight, Exercise, Routine, Setting, Workout } from '../types'
+import type { ActiveWorkout, BodyWeight, Exercise, Photo, Routine, Setting, Workout } from '../types'
 
 export const db = new Dexie('body_goals') as Dexie & {
   routines: EntityTable<Routine, 'id'>
@@ -9,6 +9,7 @@ export const db = new Dexie('body_goals') as Dexie & {
   bodyweights: EntityTable<BodyWeight, 'id'>
   active: EntityTable<ActiveWorkout, 'key'>
   settings: EntityTable<Setting, 'key'>
+  photos: EntityTable<Photo, 'id'>
 }
 
 db.version(1).stores({
@@ -30,6 +31,8 @@ db.version(2).upgrade((tx) =>
   }),
 )
 
+db.version(3).stores({ photos: 'id' })
+
 // Ask the browser not to evict our data (important on iOS PWAs)
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {})
 
@@ -49,17 +52,19 @@ export async function exportAll() {
     customExercises: await db.customExercises.toArray(),
     bodyweights: await db.bodyweights.toArray(),
     settings: await db.settings.toArray(),
+    photos: await db.photos.toArray(),
   }
 }
 
 export async function importAll(data: Awaited<ReturnType<typeof exportAll>>) {
   if (data?.app !== 'body_goals') throw new Error('Not a Body Goals backup file')
-  await db.transaction('rw', [db.routines, db.workouts, db.customExercises, db.bodyweights, db.settings], async () => {
-    await Promise.all([db.routines.clear(), db.workouts.clear(), db.customExercises.clear(), db.bodyweights.clear(), db.settings.clear()])
+  await db.transaction('rw', [db.routines, db.workouts, db.customExercises, db.bodyweights, db.settings, db.photos], async () => {
+    await Promise.all([db.routines.clear(), db.workouts.clear(), db.customExercises.clear(), db.bodyweights.clear(), db.settings.clear(), db.photos.clear()])
     await db.routines.bulkAdd(data.routines ?? [])
     await db.workouts.bulkAdd(data.workouts ?? [])
     await db.customExercises.bulkAdd(data.customExercises ?? [])
     await db.bodyweights.bulkAdd(data.bodyweights ?? [])
     await db.settings.bulkAdd(data.settings ?? [])
+    await db.photos.bulkAdd(data.photos ?? [])
   })
 }

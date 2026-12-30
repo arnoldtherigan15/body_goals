@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom'
 import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.tsx'
+import { PhotoProvider } from './lib/photos.tsx'
 import { ActiveWorkoutProvider } from './lib/active.tsx'
 
 // iOS keeps installed apps in memory for days, so also look for a new version when the app is reopened.
@@ -22,7 +23,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
       <ActiveWorkoutProvider>
-        <App />
+        <PhotoProvider><App /></PhotoProvider>
       </ActiveWorkoutProvider>
     </HashRouter>
   </StrictMode>,

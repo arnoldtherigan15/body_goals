@@ -2,6 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { ExternalLink, Trash2, Trophy } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { isAssisted } from '../data/extras'
+import { PhotoButton } from '../lib/photos'
 import BodyMap from '../components/BodyMap'
 import { RangeSelect, TrendChart, rangeStart, type Range } from '../components/Charts'
 import { ExerciseAnimation } from '../components/ExerciseImage'
@@ -25,6 +27,7 @@ export default function ExerciseDetail() {
   const workouts = useLiveQuery(() => db.workouts.orderBy('startedAt').toArray(), []) ?? []
   const [tab, setTab] = useState<Tab>('summary')
   const [range, setRange] = useState<Range>('3m')
+  const assisted = isAssisted(exId)
   const [metric, setMetric] = useState<Metric>('heaviest')
 
   if (!ex) return <Header title="Exercise" />
@@ -65,6 +68,7 @@ export default function ExerciseDetail() {
             <div className="text-muted">Primary: {cap(ex.primary.join(', '))}</div>
             {ex.secondary.length > 0 && <div className="text-muted text-sm">Secondary: {cap(ex.secondary.join(', '))}</div>}
 
+            <PhotoButton id={ex.id} className="mt-4" />
             {machine && (
               <div className="card p-4 mt-4">
                 <div className="font-semibold">Mesin: {machine.name}</div>
@@ -79,7 +83,10 @@ export default function ExerciseDetail() {
               <Segmented
                 value={metric}
                 onChange={setMetric}
-                options={[
+                options={assisted ? [
+                  { value: 'heaviest', label: 'Bantuan (kg)' },
+                  { value: 'totalReps', label: 'Total Reps' },
+                ] : [
                   { value: 'heaviest', label: 'Heaviest Weight' },
                   { value: 'best1rm', label: 'One Rep Max' },
                   { value: 'bestSetVolume', label: 'Best Set Volume' },
@@ -92,6 +99,11 @@ export default function ExerciseDetail() {
             <h2 className="text-xl font-bold mt-7 mb-3">Personal Records</h2>
             {allSets.length === 0 ? (
               <div className="card p-4 text-muted text-sm">Belum ada data. Log gerakan ini di workout untuk lihat PR kamu 🏆</div>
+            ) : assisted ? (
+              <div className="card p-4 space-y-3">
+                <PR label="Bantuan paling kecil" value={fmtKg(Math.min(...allSets.map((x) => x.kg ?? 0)))} />
+                <PR label="Most Reps (1 set)" value={`${best((x) => x.reps ?? 0)} reps`} />
+              </div>
             ) : (
               <div className="card p-4 space-y-3">
                 <PR label="Heaviest Weight" value={fmtKg(best((s) => s.kg ?? 0))} />

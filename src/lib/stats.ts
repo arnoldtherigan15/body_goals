@@ -1,10 +1,11 @@
+import { isAssisted } from '../data/extras'
 import type { ExerciseBlock, SetEntry, Workout } from '../types'
 
 export const setVolume = (s: SetEntry) => (s.kg ?? 0) * (s.reps ?? 0)
 export const workSets = (b: ExerciseBlock) => b.sets.filter((s) => s.done !== false && s.type !== 'warmup')
 
 export function workoutVolume(w: { exercises: ExerciseBlock[] }) {
-  return w.exercises.reduce((t, b) => t + b.sets.filter((s) => s.done !== false).reduce((a, s) => a + setVolume(s), 0), 0)
+  return w.exercises.reduce((t, b) => (isAssisted(b.exerciseId) ? t : t + b.sets.filter((s) => s.done !== false).reduce((a, s) => a + setVolume(s), 0)), 0)
 }
 export function workoutSets(w: { exercises: ExerciseBlock[] }) {
   return w.exercises.reduce((t, b) => t + b.sets.filter((s) => s.done !== false).length, 0)
@@ -68,6 +69,7 @@ export interface ExerciseSession {
   workoutId: number
   date: number
   sets: SetEntry[]
+  /** heaviest working weight; for assisted machines the least assistance used */
   heaviest: number
   best1rm: number
   bestSetVolume: number
@@ -77,6 +79,7 @@ export interface ExerciseSession {
 
 export function exerciseHistory(workouts: Workout[], exerciseId: string): ExerciseSession[] {
   const out: ExerciseSession[] = []
+  const assisted = isAssisted(exerciseId)
   for (const w of workouts) {
     for (const b of w.exercises) {
       if (b.exerciseId !== exerciseId) continue
@@ -87,7 +90,7 @@ export function exerciseHistory(workouts: Workout[], exerciseId: string): Exerci
         workoutId: w.id!,
         date: w.startedAt,
         sets,
-        heaviest: Math.max(0, ...ws.map((s) => s.kg ?? 0)),
+        heaviest: assisted ? (ws.length ? Math.min(...ws.map((s) => s.kg ?? 0)) : 0) : Math.max(0, ...ws.map((s) => s.kg ?? 0)),
         best1rm: Math.max(0, ...ws.map((s) => oneRepMax(s.kg ?? 0, s.reps ?? 0))),
         bestSetVolume: Math.max(0, ...ws.map(setVolume)),
         volume: sets.reduce((a, s) => a + setVolume(s), 0),
@@ -102,10 +105,16 @@ export function exerciseHistory(workouts: Workout[], exerciseId: string): Exerci
  * Simple double-progression recommendation for beginners:
  * hit the top of the rep range on every working set -> add weight, otherwise add reps.
  */
-export function recommendNext(last: ExerciseSession | undefined, targetReps = 12, increment = 2.5): string | null {
+export function recommendNext(last: ExerciseSession | undefined, targetReps = 12, increment = 2.5, assisted = false): string | null {
   if (!last) return null
   const ws = last.sets.filter((s) => s.type !== 'warmup')
   if (!ws.length) return null
+  if (assisted) {
+    const help = Math.min(...ws.map((s) => s.kg ?? 0))
+    const reps = Math.min(...ws.filter((s) => (s.kg ?? 0) === help).map((s) => s.reps ?? 0))
+    if (reps < targetReps) return `Bantuan ${fmtNum(help)} kg × ${reps + 1} reps`
+    return help > 0 ? `Kurangi bantuan ke ${fmtNum(Math.max(0, help - 5))} kg 💪` : 'Udah tanpa bantuan! Coba pull-up / dip biasa 🔥'
+  }
   const kg = Math.max(...ws.map((s) => s.kg ?? 0))
   const top = ws.filter((s) => (s.kg ?? 0) === kg)
   const minReps = Math.min(...top.map((s) => s.reps ?? 0))

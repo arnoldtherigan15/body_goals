@@ -1,9 +1,10 @@
 import raw from '../data/exercises.json'
+import { EXTRAS } from '../data/extras'
 import type { Exercise } from '../types'
 import { db } from './db'
 import { useLiveQuery } from 'dexie-react-hooks'
 
-export const BUILTIN: Exercise[] = raw as Exercise[]
+export const BUILTIN: Exercise[] = [...EXTRAS, ...(raw as Exercise[])]
 const byId = new Map(BUILTIN.map((e) => [e.id, e]))
 
 const IMG_BASE = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/'

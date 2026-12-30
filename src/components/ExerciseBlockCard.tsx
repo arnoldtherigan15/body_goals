@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, MoreHorizontal, Plus, Repeat, Timer, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { isAssisted } from '../data/extras'
 import { isBodyweight, useExerciseMap } from '../lib/exercises'
 import { useGym } from '../lib/gym'
 import { fmtClock } from '../lib/stats'
@@ -62,6 +63,7 @@ export default function ExerciseBlockCard({ block, onChange, onRemove, onMove, o
         <Timer size={15} /> Rest Timer: {block.restSec ? fmtClock(block.restSec) : 'OFF'}
       </button>
       {hint && live && <div className="text-xs bg-accent/15 text-accent2 rounded-lg px-2.5 py-1.5 mb-2">🎯 Rekomendasi: {hint}</div>}
+      {isAssisted(block.exerciseId) && <div className="text-xs text-muted mb-2">KG = beban bantuan. Makin kecil angkanya, makin berat.</div>}
       <SetHeader showCheck={live} />
       <div className="mt-1 space-y-0.5">
         {block.sets.map((s, i) => {
