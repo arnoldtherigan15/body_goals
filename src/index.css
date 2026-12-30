@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #000000;
+  --color-card: #1a1a1d;
+  --color-card2: #26262b;
+  --color-line: #2e2e33;
+  --color-muted: #8e8e96;
+  --color-accent: #3b82f6;
+  --color-accent2: #60a5fa;
+  --color-good: #22c55e;
+  --color-warn: #f59e0b;
+  --color-bad: #ef4444;
+  --color-gold: #facc15;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: #fff;
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { min-height: 100dvh; }
+
+input, textarea, select { font-size: 16px; } /* avoid iOS zoom */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type='number'] { -moz-appearance: textfield; }
+
+.pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.btn-primary { @apply bg-accent text-white font-semibold rounded-xl py-3 px-4 active:opacity-80 disabled:opacity-40; }
+.btn-secondary { @apply bg-card2 text-white font-semibold rounded-xl py-3 px-4 active:opacity-80; }
+.chip { @apply px-4 py-1.5 rounded-full bg-card2 text-sm font-medium whitespace-nowrap; }
+.chip-on { @apply bg-accent text-white; }
+.card { @apply bg-card rounded-2xl; }
+.icon-btn { @apply w-10 h-10 rounded-full bg-card2/80 flex items-center justify-center active:opacity-70; }
+.field { @apply bg-card2 rounded-xl px-3 py-2.5 w-full outline-none focus:ring-2 focus:ring-accent placeholder:text-muted; }

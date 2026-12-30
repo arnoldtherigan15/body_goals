@@ -1,0 +1,99 @@
+import { Dumbbell, Home as HomeIcon, PersonStanding, User } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { useActive } from './lib/active'
+import { fmtClock } from './lib/stats'
+import ActiveWorkoutPage from './pages/ActiveWorkout'
+import CreateExercise from './pages/CreateExercise'
+import ExerciseDetail from './pages/ExerciseDetail'
+import Exercises from './pages/Exercises'
+import Explore, { ProgramDetail } from './pages/Explore'
+import Home from './pages/Home'
+import Profile from './pages/Profile'
+import RoutineDetail from './pages/RoutineDetail'
+import RoutineEditor from './pages/RoutineEditor'
+import WorkoutDetail from './pages/WorkoutDetail'
+import WorkoutTab from './pages/WorkoutTab'
+
+export default function App() {
+  const loc = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
+  const hideNav = loc.pathname.startsWith('/active') || loc.pathname.includes('/edit') || loc.pathname === '/routine-new' || loc.pathname === '/exercise-new'
+
+  return (
+    <div className="max-w-lg mx-auto min-h-dvh">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/workout" element={<WorkoutTab />} />
+        <Route path="/explore" element={<Explore />} />
+        <Route path="/program/:id" element={<ProgramDetail />} />
+        <Route path="/routine-new" element={<RoutineEditor />} />
+        <Route path="/routine/:id" element={<RoutineDetail />} />
+        <Route path="/routine/:id/edit" element={<RoutineEditor />} />
+        <Route path="/active" element={<ActiveWorkoutPage />} />
+        <Route path="/exercises" element={<Exercises />} />
+        <Route path="/exercise-new" element={<CreateExercise />} />
+        <Route path="/exercise/:id" element={<ExerciseDetail />} />
+        <Route path="/history/:id" element={<WorkoutDetail />} />
+        <Route path="/profile" element={<Profile />} />
+      </Routes>
+      {!hideNav && <ActiveBar />}
+      {!hideNav && <BottomNav />}
+    </div>
+  )
+}
+
+function BottomNav() {
+  const items = [
+    { to: '/', label: 'Home', icon: HomeIcon },
+    { to: '/workout', label: 'Workout', icon: Dumbbell },
+    { to: '/exercises', label: 'Muscles', icon: PersonStanding },
+    { to: '/profile', label: 'Profile', icon: User },
+  ]
+  return (
+    <nav className="fixed bottom-0 inset-x-0 z-40 pointer-events-none">
+      <div className="max-w-lg mx-auto px-5 pb-[max(env(safe-area-inset-bottom),12px)]">
+        <div className="pointer-events-auto flex justify-between bg-card2/85 backdrop-blur-xl border border-white/10 rounded-full p-1.5 shadow-2xl">
+          {items.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              className={({ isActive }) =>
+                `flex-1 flex flex-col items-center gap-0.5 py-2 rounded-full text-[11px] font-medium transition-colors ${isActive ? 'bg-black/60 text-accent2' : 'text-white'}`
+              }
+            >
+              <Icon size={22} />
+              {label}
+            </NavLink>
+          ))}
+        </div>
+      </div>
+    </nav>
+  )
+}
+
+function ActiveBar() {
+  const { active } = useActive()
+  const nav = useNavigate()
+  const [, tick] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => tick((x) => x + 1), 1000)
+    return () => clearInterval(t)
+  }, [])
+  if (!active) return null
+  return (
+    <button
+      onClick={() => nav('/active')}
+      className="fixed z-40 inset-x-0 mx-auto max-w-lg px-5 bottom-[calc(max(env(safe-area-inset-bottom),12px)+76px)]"
+    >
+      <div className="bg-accent rounded-2xl px-4 py-3 flex items-center justify-between shadow-xl">
+        <div className="text-left">
+          <div className="text-xs opacity-80">Workout in progress</div>
+          <div className="font-semibold">{active.name}</div>
+        </div>
+        <div className="font-mono font-semibold text-lg">{fmtClock((Date.now() - active.startedAt) / 1000)}</div>
+      </div>
+    </button>
+  )
+}
