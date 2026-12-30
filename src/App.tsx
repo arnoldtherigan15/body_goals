@@ -8,6 +8,7 @@ import CreateExercise from './pages/CreateExercise'
 import ExerciseDetail from './pages/ExerciseDetail'
 import Exercises from './pages/Exercises'
 import Explore, { ProgramDetail } from './pages/Explore'
+import Gym from './pages/Gym'
 import Home from './pages/Home'
 import Profile from './pages/Profile'
 import RoutineDetail from './pages/RoutineDetail'
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/routine/:id" element={<RoutineDetail />} />
         <Route path="/routine/:id/edit" element={<RoutineEditor />} />
         <Route path="/active" element={<ActiveWorkoutPage />} />
+        <Route path="/gym" element={<Gym />} />
         <Route path="/exercises" element={<Exercises />} />
         <Route path="/exercise-new" element={<CreateExercise />} />
         <Route path="/exercise/:id" element={<ExerciseDetail />} />

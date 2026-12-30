@@ -72,11 +72,21 @@ input[type='number'] { -moz-appearance: textfield; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-.btn-primary { @apply bg-accent text-white font-semibold rounded-xl py-3 px-4 active:opacity-80 disabled:opacity-40; }
-.btn-secondary { @apply bg-card2 text-ink font-semibold rounded-xl py-3 px-4 active:opacity-80; }
-.chip { @apply px-4 py-1.5 rounded-full bg-card2 text-sm font-medium whitespace-nowrap; }
-.bg-accent { color: #fff; }
-.chip-on { @apply bg-accent text-white; }
-.card { @apply bg-card rounded-2xl; }
-.icon-btn { @apply w-10 h-10 rounded-full bg-card2/80 flex items-center justify-center active:opacity-70; }
-.field { @apply bg-card2 rounded-xl px-3 py-2.5 w-full outline-none focus:ring-2 focus:ring-accent placeholder:text-muted; }
+@layer components {
+  .btn-primary { @apply bg-accent text-white font-semibold rounded-xl py-3 px-4 active:opacity-80 disabled:opacity-40; }
+  .btn-secondary { @apply bg-card2 text-ink font-semibold rounded-xl py-3 px-4 active:opacity-80; }
+  .chip { @apply px-4 py-1.5 rounded-full bg-card2 text-sm font-medium whitespace-nowrap; }
+  .bg-accent { color: #fff; }
+  .chip-on { @apply bg-accent text-white; }
+  .card { @apply bg-card rounded-2xl; }
+  .icon-btn { @apply w-10 h-10 rounded-full bg-card2/80 flex items-center justify-center active:opacity-70; }
+  .field { @apply bg-card2 rounded-xl px-3 py-2.5 w-full outline-none focus:ring-2 focus:ring-accent placeholder:text-muted; }
+}
+
+/* Exercise photos only have a start and an end frame: hold, ease into the other one, hold, ease back */
+@keyframes rep {
+  0%, 22% { opacity: 0; }
+  50%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.rep-frame { animation: rep 3s ease-in-out infinite; }

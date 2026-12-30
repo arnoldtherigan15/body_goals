@@ -1,5 +1,5 @@
-import { Dumbbell } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { Dumbbell, Pause, Play } from 'lucide-react'
+import { useState } from 'react'
 import { imgUrl } from '../lib/exercises'
 import type { Exercise } from '../types'
 
@@ -18,36 +18,50 @@ export function ExerciseThumb({ ex, size = 48 }: { ex?: Exercise; size?: number 
   )
 }
 
-/** Big "animation": alternates start/end frames like a GIF */
+/** Large 3:2 still, for recognising the machine */
+export function ExercisePhoto({ ex }: { ex?: Exercise }) {
+  const [err, setErr] = useState(false)
+  const src = ex?.images?.[0]
+  return (
+    <div className="w-full aspect-[3/2] bg-card2 flex items-center justify-center overflow-hidden">
+      {src && !err
+        ? <img src={imgUrl(src)} alt="" loading="lazy" className="w-full h-full object-cover" onError={() => setErr(true)} />
+        : <Dumbbell size={32} className="text-muted" />}
+    </div>
+  )
+}
+
+/**
+ * Start and end photo blended into a loop. The start frame stays opaque underneath, so the
+ * background never flashes through, and the loop only starts once both photos are loaded.
+ */
 export function ExerciseAnimation({ ex, className = '' }: { ex: Exercise; className?: string }) {
-  const [frame, setFrame] = useState(0)
   const [playing, setPlaying] = useState(true)
-  const n = ex.images.length
-  useEffect(() => {
-    if (!playing || n < 2) return
-    const t = setInterval(() => setFrame((f) => (f + 1) % n), 900)
-    return () => clearInterval(t)
-  }, [playing, n])
-  if (!n)
+  const [loaded, setLoaded] = useState<string[]>([])
+  const [start, end] = ex.images
+  const ready = loaded.includes(start) && loaded.includes(end)
+  const onLoad = (p: string) => setLoaded((l) => (l.includes(p) ? l : [...l, p]))
+  if (!start)
     return (
-      <div className={`bg-white flex items-center justify-center aspect-[4/3] ${className}`}>
-        <Dumbbell size={64} className="text-zinc-400" />
+      <div className={`bg-card2 flex items-center justify-center aspect-[3/2] ${className}`}>
+        <Dumbbell size={64} className="text-muted" />
       </div>
     )
   return (
-    <button className={`relative bg-white w-full aspect-[4/3] overflow-hidden block ${className}`} onClick={() => setPlaying((p) => !p)}>
-      {ex.images.map((p, i) => (
+    <button aria-label={playing ? 'Pause' : 'Play'} className={`relative bg-card2 w-full aspect-[3/2] overflow-hidden block ${className}`} onClick={() => setPlaying((p) => !p)}>
+      <img src={imgUrl(start)} alt={ex.name} onLoad={() => onLoad(start)} className="absolute inset-0 w-full h-full object-contain" />
+      {end && (
         <img
-          key={p}
-          src={imgUrl(p)}
-          alt={ex.name}
-          className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300"
-          style={{ opacity: i === frame ? 1 : 0 }}
+          src={imgUrl(end)}
+          alt=""
+          onLoad={() => onLoad(end)}
+          className={`absolute inset-0 w-full h-full object-contain ${ready ? 'rep-frame' : 'opacity-0'}`}
+          style={{ animationPlayState: playing ? 'running' : 'paused' }}
         />
-      ))}
-      {n > 1 && (
-        <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-zinc-500/70 text-white text-xs flex items-center justify-center">
-          {playing ? '❚❚' : '▶'}
+      )}
+      {end && (
+        <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-zinc-500/70 text-white flex items-center justify-center">
+          {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
         </span>
       )}
     </button>

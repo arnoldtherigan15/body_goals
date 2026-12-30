@@ -6,9 +6,11 @@ import BodyMap from '../components/BodyMap'
 import { RangeSelect, TrendChart, rangeStart, type Range } from '../components/Charts'
 import { ExerciseAnimation } from '../components/ExerciseImage'
 import ExerciseVideo from '../components/ExerciseVideo'
+import GymToggle from '../components/GymToggle'
 import { Header, Segmented } from '../components/ui'
 import { db } from '../lib/db'
 import { DB_TO_MAP, cap, useExerciseMap } from '../lib/exercises'
+import { machineOf } from '../lib/gym'
 import { exerciseHistory, fmtDate, fmtKg, fmtNum, oneRepMax } from '../lib/stats'
 
 type Tab = 'summary' | 'history' | 'howto'
@@ -26,6 +28,7 @@ export default function ExerciseDetail() {
   const [metric, setMetric] = useState<Metric>('heaviest')
 
   if (!ex) return <Header title="Exercise" />
+  const machine = machineOf(ex)
   const hist = exerciseHistory(workouts, exId)
   const from = rangeStart(range)
   const data = hist.filter((h) => h.date >= from).map((h) => ({ date: h.date, value: Math.round(h[metric] * 10) / 10 }))
@@ -61,6 +64,14 @@ export default function ExerciseDetail() {
             <h1 className="text-2xl font-bold mt-4">{ex.name}</h1>
             <div className="text-muted">Primary: {cap(ex.primary.join(', '))}</div>
             {ex.secondary.length > 0 && <div className="text-muted text-sm">Secondary: {cap(ex.secondary.join(', '))}</div>}
+
+            {machine && (
+              <div className="card p-4 mt-4">
+                <div className="font-semibold">Mesin: {machine.name}</div>
+                <div className="text-sm text-muted mb-3">{machine.look} Ada di gym kamu?</div>
+                <GymToggle machine={machine} />
+              </div>
+            )}
 
             <div className="flex justify-end mt-5 mb-2"><RangeSelect value={range} onChange={setRange} /></div>
             <TrendChart data={data} unit={metric === 'totalReps' ? 'reps' : 'kg'} />

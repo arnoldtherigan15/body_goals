@@ -47,7 +47,7 @@ export default function Profile() {
       <Page className="space-y-4">
         <div className="card p-4 flex items-center gap-4">
           <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center text-2xl font-bold">{(name || 'Me').slice(0, 1).toUpperCase()}</div>
-          <input className="bg-transparent text-xl font-semibold outline-none flex-1 min-w-0" placeholder="Your name" value={name} onChange={(e) => setSetting('name', e.target.value)} />
+          <input className="bg-transparent text-xl! font-semibold outline-none flex-1 min-w-0" placeholder="Your name" value={name} onChange={(e) => setSetting('name', e.target.value)} />
         </div>
 
         <div className="card p-4 grid grid-cols-3 gap-2">

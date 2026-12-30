@@ -1,7 +1,11 @@
 import { Check, Plus, Search, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { EQUIPMENT, MUSCLES, cap, useAllExercises } from '../lib/exercises'
-import { ExerciseThumb } from './ExerciseImage'
+import { machineOf, useGym } from '../lib/gym'
+import type { Exercise } from '../types'
+import { ExerciseAnimation, ExercisePhoto } from './ExerciseImage'
+import GymToggle from './GymToggle'
+import { Sheet } from './ui'
 
 interface Props {
   open: boolean
@@ -18,7 +22,11 @@ export default function ExercisePicker({ open, onClose, onPick, single }: Props)
   const [sel, setSel] = useState<string[]>([])
   const [showAll, setShowAll] = useState(false)
 
-  const list = useMemo(() => {
+  const [preview, setPreview] = useState<Exercise | null>(null)
+  const [showMissing, setShowMissing] = useState(false)
+  const { missing } = useGym()
+
+  const matches = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean)
     return all.filter(
       (e) =>
@@ -29,12 +37,16 @@ export default function ExercisePicker({ open, onClose, onPick, single }: Props)
     )
   }, [all, q, muscle, equip, showAll])
 
+  const hidden = matches.filter(missing).length
+  const list = showMissing ? matches : matches.filter((e) => !missing(e))
+  const machine = machineOf(preview ?? undefined)
+
   if (!open) return null
   const toggle = (id: string) => {
     if (single) { onPick([id]); reset(); return }
     setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
   }
-  const reset = () => { setSel([]); setQ('') }
+  const reset = () => { setSel([]); setQ(''); setPreview(null) }
 
   return (
     <div className="fixed inset-0 z-50 bg-bg flex flex-col">
@@ -65,20 +77,35 @@ export default function ExercisePicker({ open, onClose, onPick, single }: Props)
           <span>{list.length} exercises</span>
           <button className="text-accent2" onClick={() => setShowAll((s) => !s)}>{showAll ? 'Strength only' : 'Show stretching & cardio'}</button>
         </div>
-        {list.slice(0, 300).map((e) => {
-          const on = sel.includes(e.id)
-          return (
-            <button key={e.id} onClick={() => toggle(e.id)} className="w-full flex items-center gap-3 py-2.5 border-b border-line/60 text-left">
-              <div className={`w-1 self-stretch rounded-full ${on ? 'bg-accent' : 'bg-transparent'}`} />
-              <ExerciseThumb ex={e} size={46} />
-              <div className="flex-1 min-w-0">
-                <div className="font-medium truncate">{e.name}</div>
-                <div className="text-sm text-muted truncate">{cap(e.primary.join(', '))} · {cap(e.equipment)}</div>
+        {hidden > 0 && (
+          <button className="w-full text-left text-xs text-muted pb-3" onClick={() => setShowMissing((x) => !x)}>
+            {hidden} gerakan nggak ada mesinnya di gym kamu · <span className="text-accent2">{showMissing ? 'Sembunyikan' : 'Tampilkan'}</span>
+          </button>
+        )}
+        <div className="grid grid-cols-2 gap-3">
+          {list.slice(0, 300).map((e) => {
+            const on = sel.includes(e.id)
+            return (
+              <div key={e.id} className={`relative card overflow-hidden ${on ? 'ring-2 ring-accent' : ''}`}>
+                <button onClick={() => setPreview(e)} className="w-full text-left active:opacity-70">
+                  <ExercisePhoto ex={e} />
+                  <div className="p-2.5">
+                    <div className="font-medium text-sm leading-tight line-clamp-2">{e.name}</div>
+                    <div className="text-xs text-muted truncate mt-0.5">{cap(e.primary.join(', '))} · {cap(e.equipment)}</div>
+                    {missing(e) && <div className="text-xs text-warn mt-0.5">Nggak ada di gym kamu</div>}
+                  </div>
+                </button>
+                <button
+                  aria-label={`${on ? 'Unselect' : 'Select'} ${e.name}`}
+                  onClick={() => toggle(e.id)}
+                  className={`absolute top-2 right-2 w-10 h-10 rounded-full flex items-center justify-center text-white shadow ${on ? 'bg-accent' : 'bg-black/60'}`}
+                >
+                  {on ? <Check size={20} strokeWidth={3} /> : <Plus size={20} />}
+                </button>
               </div>
-              {on && <Check size={20} className="text-accent" />}
-            </button>
-          )
-        })}
+            )
+          })}
+        </div>
         {list.length > 300 && <div className="text-center text-muted text-sm py-4">Ketik untuk mencari lebih spesifik…</div>}
       </div>
       {!single && sel.length > 0 && (
@@ -88,6 +115,24 @@ export default function ExercisePicker({ open, onClose, onPick, single }: Props)
           </button>
         </div>
       )}
+      <Sheet open={!!preview} onClose={() => setPreview(null)} title={preview?.name}>
+        {preview && (
+          <>
+            <ExerciseAnimation key={preview.id} ex={preview} className="rounded-xl" />
+            <div className="text-sm text-muted mt-3">{cap(preview.primary.join(', '))} · {cap(preview.equipment)} · {cap(preview.level)}</div>
+            {machine && (
+              <div className="mt-4">
+                <div className="font-semibold">Mesin: {machine.name}</div>
+                <div className="text-sm text-muted mb-2">{machine.look} Ada di gym kamu?</div>
+                <GymToggle machine={machine} />
+              </div>
+            )}
+            <button className="btn-primary w-full mt-4" onClick={() => { toggle(preview.id); setPreview(null) }}>
+              {single ? 'Pakai gerakan ini' : sel.includes(preview.id) ? 'Batal pilih' : 'Pilih gerakan ini'}
+            </button>
+          </>
+        )}
+      </Sheet>
     </div>
   )
 }

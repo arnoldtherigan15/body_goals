@@ -59,7 +59,7 @@ export default function RoutineEditor() {
         right={<button className="bg-accent px-4 py-1.5 rounded-lg font-semibold text-sm" onClick={save}>Save</button>}
       />
       <Page>
-        <input className="w-full bg-transparent text-2xl font-bold outline-none placeholder:text-muted/60 mt-2" placeholder="Routine title" value={name} onChange={(e) => setName(e.target.value)} autoFocus={!id} />
+        <input className="w-full bg-transparent text-2xl! font-bold outline-none placeholder:text-muted/60 mt-2" placeholder="Routine title" value={name} onChange={(e) => setName(e.target.value)} autoFocus={!id} />
         <textarea className="w-full bg-transparent text-muted outline-none mt-2 resize-none" rows={1} placeholder="Notes (optional)" value={notes} onChange={(e) => setNotes(e.target.value)} />
 
         {blocks.length === 0 && (

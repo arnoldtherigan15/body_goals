@@ -2,7 +2,7 @@ import { Plus, Search, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import BodyMap from '../components/BodyMap'
-import { ExerciseThumb } from '../components/ExerciseImage'
+import { ExercisePhoto } from '../components/ExerciseImage'
 import { Page, Segmented } from '../components/ui'
 import { DB_TO_MAP, EQUIPMENT, MAP_TO_DB, MUSCLES, MUSCLE_LABEL, cap, useAllExercises } from '../lib/exercises'
 import type { Exercise } from '../types'
@@ -108,9 +108,9 @@ export default function Exercises() {
             <div className="text-xs text-muted mt-4 mb-1">{list.length} exercises</div>
             {list.slice(0, 200).map((e) => (
               <Link key={e.id} to={`/exercise/${encodeURIComponent(e.id)}`} className="flex items-center gap-3 py-2.5 border-b border-line/60">
-                <ExerciseThumb ex={e} size={52} />
+                <div className="w-28 rounded-xl overflow-hidden shrink-0"><ExercisePhoto ex={e} /></div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-medium truncate">{e.name}</div>
+                  <div className="font-medium leading-tight line-clamp-2">{e.name}</div>
                   <div className="text-sm text-muted truncate">
                     {cap(e.equipment)} · {cap(e.level)}{e.category !== 'strength' ? ` · ${cap(e.category)}` : ''}{e.custom ? ' · Custom' : ''}
                   </div>

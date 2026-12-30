@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ClipboardList, Copy, MoreHorizontal, Pencil, Plus, Search, Sparkles, Trash2 } from 'lucide-react'
+import { ClipboardList, Copy, MapPin, MoreHorizontal, Pencil, Plus, Search, Sparkles, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Page, Sheet, SheetItem } from '../components/ui'
@@ -49,6 +49,10 @@ export default function WorkoutTab() {
           </Link>
           <Link to="/explore" className="card flex items-center gap-3 px-4 py-4 font-medium active:opacity-70">
             <Search size={22} /> Explore
+          </Link>
+          <Link to="/gym" className="card col-span-2 flex items-center gap-3 px-4 py-3.5 active:opacity-70">
+            <MapPin size={22} className="shrink-0" />
+            <span><span className="block font-medium">Gym aku</span><span className="block text-sm text-muted">Lihat foto mesin, tandai yang ada</span></span>
           </Link>
         </div>
 

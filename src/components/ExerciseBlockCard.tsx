@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, MoreHorizontal, Plus, Repeat, Timer, Trash2 } from 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { isBodyweight, useExerciseMap } from '../lib/exercises'
+import { useGym } from '../lib/gym'
 import { fmtClock } from '../lib/stats'
 import type { ExerciseBlock, SetEntry } from '../types'
 import { ExerciseThumb } from './ExerciseImage'
@@ -24,6 +25,7 @@ const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300]
 
 export default function ExerciseBlockCard({ block, onChange, onRemove, onMove, onReplace, live, previous, hint, onSetDone }: Props) {
   const getEx = useExerciseMap()
+  const { missing } = useGym()
   const ex = getEx(block.exerciseId)
   const [menu, setMenu] = useState(false)
   const [restSheet, setRestSheet] = useState(false)
@@ -45,6 +47,11 @@ export default function ExerciseBlockCard({ block, onChange, onRemove, onMove, o
         </Link>
         <button className="p-2 text-muted" onClick={() => setMenu(true)}><MoreHorizontal size={20} /></button>
       </div>
+      {missing(ex) && (
+        <button className="w-full text-left text-sm text-warn bg-warn/10 rounded-lg px-3 py-2 mb-2" onClick={onReplace}>
+          Mesinnya nggak ada di gym kamu. <span className="font-semibold underline">Ganti gerakan</span>
+        </button>
+      )}
       <input
         className="w-full bg-transparent text-sm text-muted outline-none mb-2 placeholder:text-muted/60"
         placeholder="Add notes here..."

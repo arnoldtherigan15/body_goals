@@ -90,7 +90,7 @@ export default function ActiveWorkoutPage() {
 
       <div className="px-4">
         <input
-          className="w-full bg-transparent text-xl font-bold outline-none mt-3"
+          className="w-full bg-transparent text-xl! font-bold outline-none mt-3"
           value={active.name}
           onChange={(e) => update((a) => ({ ...a, name: e.target.value }))}
         />
