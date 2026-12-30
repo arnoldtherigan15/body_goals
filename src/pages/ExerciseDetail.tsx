@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import BodyMap from '../components/BodyMap'
 import { RangeSelect, TrendChart, rangeStart, type Range } from '../components/Charts'
 import { ExerciseAnimation } from '../components/ExerciseImage'
+import ExerciseVideo from '../components/ExerciseVideo'
 import { Header, Segmented } from '../components/ui'
 import { db } from '../lib/db'
 import { DB_TO_MAP, cap, useExerciseMap } from '../lib/exercises'
@@ -139,6 +140,7 @@ export default function ExerciseDetail() {
         <div className="pb-36">
           <ExerciseAnimation ex={ex} />
           <div className="px-4">
+            <ExerciseVideo key={ex.id} exerciseId={ex.id} />
             <div className="flex flex-wrap gap-2 mt-4">
               <span className="chip">{cap(ex.equipment)}</span>
               <span className="chip">{cap(ex.level)}</span>

@@ -8,6 +8,7 @@ Personal gym workout tracker — installable PWA, works offline, no account. All
 - **Progressive-overload hints** – suggests when to add weight based on your last session
 - **Body map** – tap a muscle to see exercises that train it; weekly muscle heat-map on Home
 - **Exercise library** – ~900 exercises with start/end images (animated), instructions, history, charts (heaviest, 1RM, best set volume) and personal records
+- **Your own videos** – paste a YouTube or direct video link per exercise (How to tab); streamed from the source, never copied
 - **Beginner programs** – Full Body A/B (recommended), Upper/Lower, PPL, plus your old split
 - **2027 goal tracker**, weekly streak, body-weight log, JSON backup export/import
 
