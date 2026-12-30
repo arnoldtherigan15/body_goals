@@ -1,6 +1,6 @@
 import type { ExerciseBlock } from '../types'
 
-export interface ProgramRoutine { name: string; exercises: ExerciseBlock[] }
+export interface ProgramRoutine { name: string; days: number[]; exercises: ExerciseBlock[] }
 export interface Program {
   id: string
   name: string
@@ -36,6 +36,7 @@ export const PROGRAMS: Program[] = [
     routines: [
       {
         name: 'Full Body A',
+        days: [0, 4],
         exercises: ex([
           ['Leg_Press', 3, 10, 120],
           ['Dumbbell_Bench_Press', 3, 10, 120],
@@ -47,6 +48,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Full Body B',
+        days: [2],
         exercises: ex([
           ['Goblet_Squat', 3, 10, 120],
           ['Incline_Dumbbell_Press', 3, 10, 120],
@@ -70,6 +72,7 @@ export const PROGRAMS: Program[] = [
     routines: [
       {
         name: 'Upper A',
+        days: [0],
         exercises: ex([
           ['Barbell_Bench_Press_-_Medium_Grip', 3, 8, 150],
           ['Bent_Over_Barbell_Row', 3, 8, 120],
@@ -81,6 +84,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Lower A',
+        days: [1],
         exercises: ex([
           ['Barbell_Squat', 3, 8, 150],
           ['Romanian_Deadlift', 3, 10, 120],
@@ -92,6 +96,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Upper B',
+        days: [3],
         exercises: ex([
           ['Incline_Dumbbell_Press', 3, 10, 120],
           ['Seated_Cable_Rows', 3, 10, 90],
@@ -104,6 +109,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Lower B',
+        days: [4],
         exercises: ex([
           ['Leg_Press', 3, 10, 120],
           ['Barbell_Hip_Thrust', 3, 10, 120],
@@ -127,6 +133,7 @@ export const PROGRAMS: Program[] = [
     routines: [
       {
         name: 'Push',
+        days: [0],
         exercises: ex([
           ['Barbell_Bench_Press_-_Medium_Grip', 4, 8, 150],
           ['Incline_Dumbbell_Press', 3, 10, 120],
@@ -138,6 +145,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Pull',
+        days: [2],
         exercises: ex([
           ['Wide-Grip_Lat_Pulldown', 4, 10, 120],
           ['Seated_Cable_Rows', 3, 10, 90],
@@ -149,6 +157,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Legs',
+        days: [4],
         exercises: ex([
           ['Barbell_Squat', 4, 8, 150],
           ['Romanian_Deadlift', 3, 10, 120],
@@ -172,6 +181,7 @@ export const PROGRAMS: Program[] = [
     routines: [
       {
         name: 'Chest + Tricep',
+        days: [0],
         exercises: ex([
           ['Butterfly', 3, 8, 90, 36],
           ['Dumbbell_Bench_Press', 3, 10, 120],
@@ -182,6 +192,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Bicep + Tricep',
+        days: [1],
         exercises: ex([
           ['Incline_Dumbbell_Curl', 3, 10, 60],
           ['Hammer_Curls', 3, 10, 60],
@@ -192,6 +203,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Shoulder + Chest',
+        days: [3],
         exercises: ex([
           ['Side_Lateral_Raise', 3, 12, 60],
           ['Dumbbell_Shoulder_Press', 3, 10, 90],
@@ -202,6 +214,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         name: 'Back + Bicep',
+        days: [4],
         exercises: ex([
           ['Seated_Cable_Rows', 3, 10, 90],
           ['Chin-Up', 3, 8, 120],

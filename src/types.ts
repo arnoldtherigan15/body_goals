@@ -18,6 +18,8 @@ export interface Routine {
   id?: number
   name: string
   notes?: string
+  /** planned weekdays, Monday = 0 */
+  days?: number[]
   exercises: ExerciseBlock[]
   createdAt: number
   updatedAt: number

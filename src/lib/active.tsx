@@ -6,7 +6,7 @@ interface Ctx {
   active: ActiveWorkout | null
   loaded: boolean
   update: (fn: (a: ActiveWorkout) => ActiveWorkout) => void
-  start: (opts?: { routine?: Routine; name?: string; exercises?: ExerciseBlock[] }) => Promise<boolean>
+  start: (opts?: { routine?: Routine; name?: string; exercises?: ExerciseBlock[]; routineId?: number }) => Promise<boolean>
   clear: () => Promise<void>
 }
 
@@ -39,7 +39,7 @@ export function ActiveWorkoutProvider({ children }: { children: ReactNode }) {
     const a: ActiveWorkout = {
       key: 'active',
       name: opts.routine?.name ?? opts.name ?? defaultName(),
-      routineId: opts.routine?.id,
+      routineId: opts.routine?.id ?? opts.routineId,
       startedAt: Date.now(),
       exercises: structuredClone(opts.routine?.exercises ?? opts.exercises ?? []).map((b) => ({
         ...b,

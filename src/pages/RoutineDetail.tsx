@@ -4,10 +4,12 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { RangeSelect, TrendChart, rangeStart, type Range } from '../components/Charts'
 import { ExerciseThumb } from '../components/ExerciseImage'
 import { setNumbers } from '../components/SetRow'
+import { RoutineDays } from '../components/WeekPlan'
 import { Header, Page, Segmented } from '../components/ui'
 import { useActive } from '../lib/active'
 import { db } from '../lib/db'
 import { useExerciseMap } from '../lib/exercises'
+import { SLOT_COLOR, slotLabel, weekSlots } from '../lib/schedule'
 import { fmtClock, workoutReps, workoutVolume } from '../lib/stats'
 
 type Metric = 'volume' | 'reps' | 'duration'
@@ -44,6 +46,14 @@ export default function RoutineDetail() {
         <button className="btn-primary w-full mt-5 text-lg" onClick={async () => { if (await start({ routine })) nav('/active') }}>
           Start Routine
         </button>
+
+        <div className="card p-4 mt-4">
+          <div className="font-semibold mb-3">Hari latihan</div>
+          <RoutineDays id={rid} days={routine.days} />
+          <div className="mt-3 text-sm space-y-0.5">
+            {weekSlots([routine], workouts).map((s, i) => <div key={i} className={SLOT_COLOR[s.status]}>Minggu ini: {slotLabel(s)}</div>)}
+          </div>
+        </div>
 
         <div className="flex justify-end mt-6 mb-2"><RangeSelect value={range} onChange={setRange} /></div>
         <TrendChart data={data} unit={metric === 'volume' ? 'kg' : metric === 'reps' ? 'reps' : 'min'} type="bar" />

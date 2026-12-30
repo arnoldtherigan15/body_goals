@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
+import { PROGRAMS } from '../data/programs'
 import type { ActiveWorkout, BodyWeight, Exercise, Routine, Setting, Workout } from '../types'
 
 export const db = new Dexie('body_goals') as Dexie & {
@@ -18,6 +19,16 @@ db.version(1).stores({
   active: 'key',
   settings: 'key',
 })
+
+// v2: the program schedule moved from the notes text to editable routine.days
+db.version(2).upgrade((tx) =>
+  tx.table<Routine>('routines').toCollection().modify((r) => {
+    const p = PROGRAMS.find((x) => r.notes === `${x.name} · ${x.schedule}`)
+    if (!p) return
+    r.notes = p.name
+    r.days ??= p.routines.find((x) => x.name === r.name)?.days
+  }),
+)
 
 // Ask the browser not to evict our data (important on iOS PWAs)
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {})

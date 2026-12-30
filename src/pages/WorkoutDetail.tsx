@@ -71,7 +71,7 @@ export default function WorkoutDetail() {
 
         <button
           className="btn-secondary w-full mt-6"
-          onClick={async () => { if (await start({ name: w.name, exercises: w.exercises })) nav('/active') }}
+          onClick={async () => { if (await start({ name: w.name, exercises: w.exercises, routineId: w.routineId })) nav('/active') }}
         >
           Repeat this workout
         </button>

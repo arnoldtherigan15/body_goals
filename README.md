@@ -4,6 +4,7 @@ Personal gym workout tracker — installable PWA, works offline, no account. All
 
 ## Features
 - **Routines** – create / edit / duplicate / delete, start a routine and repeat it every week
+- **Weekly plan** – pick any day(s) per routine, see what is done, due today or missed
 - **Live workout logging** – sets × kg × reps, previous values, warmup/drop/failure sets, rest timer with beep, PR detection
 - **Progressive-overload hints** – suggests when to add weight based on your last session
 - **Body map** – tap a muscle to see exercises that train it; weekly muscle heat-map on Home

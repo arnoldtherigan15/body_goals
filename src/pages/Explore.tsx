@@ -2,6 +2,7 @@ import { Check, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ExerciseThumb } from '../components/ExerciseImage'
+import { DayPicker } from '../components/WeekPlan'
 import { Header, Page } from '../components/ui'
 import { PROGRAMS } from '../data/programs'
 import { db } from '../lib/db'
@@ -46,6 +47,7 @@ export function ProgramDetail() {
   const getEx = useExerciseMap()
   const nav = useNavigate()
   const [added, setAdded] = useState(false)
+  const [days, setDays] = useState(() => p?.routines.map((r) => r.days) ?? [])
   if (!p) return <Header title="Not found" />
 
   const addAll = async () => {
@@ -53,7 +55,7 @@ export function ProgramDetail() {
     // add in reverse so first routine appears on top (list sorted by updatedAt desc)
     for (let i = p.routines.length - 1; i >= 0; i--) {
       const r = p.routines[i]
-      await db.routines.add({ name: r.name, notes: `${p.name} · ${p.schedule}`, exercises: structuredClone(r.exercises), createdAt: now, updatedAt: now + (p.routines.length - i) })
+      await db.routines.add({ name: r.name, notes: p.name, days: days[i], exercises: structuredClone(r.exercises), createdAt: now, updatedAt: now + (p.routines.length - i) })
     }
     setAdded(true)
     setTimeout(() => nav('/workout'), 600)
@@ -65,13 +67,15 @@ export function ProgramDetail() {
       <Page>
         <div className="text-sm text-muted">{p.level} · {p.daysPerWeek} · {p.goal}</div>
         <p className="mt-2">{p.description}</p>
-        <div className="card p-3 mt-3 text-sm"><span className="text-muted">Jadwal: </span>{p.schedule}</div>
+        <div className="card p-3 mt-3 text-sm"><span className="text-muted">Saran jadwal: </span>{p.schedule}</div>
         <button className="btn-primary w-full mt-4 flex items-center justify-center gap-2" onClick={addAll} disabled={added}>
           {added ? <><Check size={18} /> Added</> : `Add ${p.routines.length} routines to My Routines`}
         </button>
-        {p.routines.map((r) => (
+        {p.routines.map((r, ri) => (
           <div key={r.name} className="mt-6">
             <h2 className="text-xl font-bold mb-2">{r.name}</h2>
+            <div className="text-sm text-muted mb-2">Hari latihan (bisa diganti kapan aja)</div>
+            <div className="mb-3"><DayPicker value={days[ri]} onChange={(d) => setDays((ds) => ds.map((x, j) => (j === ri ? d : x)))} /></div>
             <div className="card divide-y divide-line">
               {r.exercises.map((b, i) => {
                 const ex = getEx(b.exerciseId)

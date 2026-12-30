@@ -3,10 +3,12 @@ import { ClipboardList, Copy, MoreHorizontal, Pencil, Plus, Search, Sparkles, Tr
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Page, Sheet, SheetItem } from '../components/ui'
+import WeekPlan from '../components/WeekPlan'
 import { useActive } from '../lib/active'
 import { db } from '../lib/db'
 import { useExerciseMap } from '../lib/exercises'
-import { relDay } from '../lib/stats'
+import { SLOT_COLOR, slotLabel, weekSlots } from '../lib/schedule'
+import { relDay, startOfWeek } from '../lib/stats'
 import type { Routine } from '../types'
 
 export default function WorkoutTab() {
@@ -17,6 +19,8 @@ export default function WorkoutTab() {
     for (const w of ws) if (w.routineId) m.set(w.routineId, w.startedAt)
     return m
   }, [])
+  const thisWeek = useLiveQuery(() => db.workouts.where('startedAt').aboveOrEqual(startOfWeek()).toArray(), [])
+  const slots = routines && thisWeek ? weekSlots(routines, thisWeek) : []
   const { start } = useActive()
   const nav = useNavigate()
   const getEx = useExerciseMap()
@@ -33,6 +37,8 @@ export default function WorkoutTab() {
         <button className="card w-full flex items-center gap-3 px-5 py-4 font-medium text-lg active:opacity-70" onClick={() => go()}>
           <Plus size={24} /> Start Empty Workout
         </button>
+
+        {slots.length > 0 && <div className="mt-4"><WeekPlan slots={slots} /></div>}
 
         <div className="flex items-center justify-between mt-7 mb-3">
           <h2 className="text-xl font-bold">Routines</h2>
@@ -64,6 +70,7 @@ export default function WorkoutTab() {
                   <div className="text-muted line-clamp-2 mt-1">
                     {r.exercises.map((b) => getEx(b.exerciseId)?.name ?? b.exerciseId).join(', ') || 'No exercises'}
                   </div>
+                  {slots.filter((s) => s.routine.id === r.id).map((s, i) => <div key={i} className={`text-sm font-medium mt-1 ${SLOT_COLOR[s.status]}`}>{s.status === 'done' ? '✓ ' : ''}{slotLabel(s)}</div>)}
                   {lastDone?.get(r.id!) && <div className="text-xs text-muted mt-1">Last: {relDay(lastDone.get(r.id!)!)}</div>}
                 </Link>
                 <button className="p-1 text-muted" onClick={() => setMenu(r)}><MoreHorizontal size={22} /></button>

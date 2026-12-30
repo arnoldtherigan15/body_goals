@@ -4,9 +4,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import BodyMap from '../components/BodyMap'
 import { TrendChart } from '../components/Charts'
 import { Empty, Page, Stat } from '../components/ui'
+import WeekPlan from '../components/WeekPlan'
 import { useActive } from '../lib/active'
 import { db, getSetting } from '../lib/db'
 import { DB_TO_MAP, useExerciseMap } from '../lib/exercises'
+import { slotLabel, weekSlots } from '../lib/schedule'
 import { fmtDuration, fmtKg, relDay, startOfWeek, weekStreak, workoutSets, workoutVolume } from '../lib/stats'
 
 const GROUPS: { label: string; muscles: string[] }[] = [
@@ -53,7 +55,10 @@ export default function Home() {
   // next routine: least recently done
   const lastByRoutine = new Map<number, number>()
   for (const w of [...workouts].reverse()) if (w.routineId) lastByRoutine.set(w.routineId, w.startedAt)
-  const next = [...routines].sort((a, b) => (lastByRoutine.get(a.id!) ?? 0) - (lastByRoutine.get(b.id!) ?? 0) || a.createdAt - b.createdAt || (b.updatedAt - a.updatedAt))[0]
+  // planned routines first (missed, then today, then later this week); otherwise least recently done
+  const slots = weekSlots(routines, thisWeek)
+  const nextSlot = slots.find((s) => s.day !== null && s.status !== 'done')
+  const next = nextSlot?.routine ?? [...routines].sort((a, b) => (lastByRoutine.get(a.id!) ?? 0) - (lastByRoutine.get(b.id!) ?? 0) || a.createdAt - b.createdAt || (b.updatedAt - a.updatedAt))[0]
 
   // weekly chart (12 weeks)
   const weeks = Array.from({ length: 12 }, (_, i) => startOfWeek(wkStart - (11 - i) * 7 * DAY))
@@ -104,6 +109,8 @@ export default function Home() {
           </div>
         </div>
 
+        <WeekPlan slots={slots} />
+
         {/* up next */}
         {next ? (
           <div className="card p-4">
@@ -112,7 +119,7 @@ export default function Home() {
               <Link to={`/routine/${next.id}`} className="min-w-0">
                 <div className="text-xl font-semibold truncate">{next.name}</div>
                 <div className="text-sm text-muted">
-                  {next.exercises.length} exercises · {lastByRoutine.get(next.id!) ? `last ${relDay(lastByRoutine.get(next.id!)!)}` : 'belum pernah'}
+                  {next.exercises.length} exercises · {nextSlot ? slotLabel(nextSlot) : lastByRoutine.get(next.id!) ? `last ${relDay(lastByRoutine.get(next.id!)!)}` : 'belum pernah'}
                 </div>
               </Link>
               <button className="w-12 h-12 rounded-full bg-accent flex items-center justify-center shrink-0" onClick={async () => { if (await start({ routine: next })) nav('/active') }}>
